@@ -114,3 +114,19 @@ private fun KitCardPreview() {
         }
     }
 }
+
+
+@ThemePreviews
+@Composable
+private fun KitSegmentedTogglePreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            KitSegmentedToggle(
+                options = listOf("Day", "Week", "Month"),
+                selectedIndex = 1,
+                onSelect = {},
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}

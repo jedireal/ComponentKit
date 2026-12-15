@@ -33,6 +33,11 @@ fun ComponentShowcaseScreen(
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
 
+    // Added: selected option for the segmented toggle
+    var selectedSegment by rememberSaveable {
+        mutableStateOf(1)
+    }
+
     val dynamicSupported =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -94,6 +99,14 @@ fun ComponentShowcaseScreen(
                     style = KitButtonStyle.Outlined
                 )
             }
+
+            // Added: KitSegmentedToggle
+            KitSegmentedToggle(
+                options = listOf("Day", "Week", "Month"),
+                selectedIndex = selectedSegment,
+                onSelect = { selectedSegment = it },
+                modifier = Modifier.fillMaxWidth()
+            )
 
             KitCard(
                 title = "Lab 2-D",
